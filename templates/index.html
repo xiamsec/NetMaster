@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NetMaster</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1>🌐 NetMaster – Subnet Analyzer</h1>
+
+<form method="POST">
+  <input name="ip" placeholder="192.168.1.10" required>
+  <input name="cidr" placeholder="24" required>
+  <button>Analyze</button>
+</form>
+
+{% if data %}
+<div class="card">
+  <p><b>Class:</b> {{data.class}}</p>
+  <p><b>Type:</b> {{ "Private" if data.private else "Public" }}</p>
+  <p><b>Network:</b> {{data.network}}</p>
+  <p><b>Broadcast:</b> {{data.broadcast}}</p>
+  <p><b>Hosts:</b> {{data.hosts}}</p>
+</div>
+
+<h3>All Subnets</h3>
+<ul>
+{% for s in data.subnets %}
+<li>{{s.network}} → {{s.broadcast}} ({{s.hosts}} hosts)</li>
+{% endfor %}
+</ul>
+{% endif %}
+</body>
+</html>
